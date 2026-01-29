@@ -1,4 +1,14 @@
+# Backups
 *.bak
 *.bak.*
+*.bak_*
 *.backup*
+*.broken
+*.sidebar_test
+functions-backup-*
+style-backup-*
+style-*-backup*
+home.php.bak*
 *.log
+Thumbs.db
+.DS_Store

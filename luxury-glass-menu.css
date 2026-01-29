@@ -1,0 +1,1473 @@
+
+/* ========================================
+   LUXURY GLASS NAVIGATION - RED TO GOLD GRADIENT
+   Version: 3.0.0
+   ======================================== */
+
+/* Fix stacking context */
+.fix-hidden {
+    overflow: visible !important;
+    height: auto !important;
+}
+
+#header.main,
+#header.main .hbox,
+.head-main-nav,
+.menu-trendimovies-main-menu-container {
+    overflow: visible !important;
+}
+
+/* ========================================
+   LUXURIOUS HEADER WITH GRADIENT BORDER
+   ======================================== */
+#header.main {
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(25, 20, 15, 0.95) 100%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 99999 !important;
+    height: 70px !important;
+    border-bottom: 2px solid transparent !important;
+    background-clip: padding-box !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Gradient border effect using pseudo-element */
+#header.main::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: -2px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 2px !important;
+    background: linear-gradient(90deg,
+        #e50914 0%,
+        #ff4d4d 20%,
+        #ff8c42 40%,
+        #ffd700 60%,
+        #ff8c42 80%,
+        #e50914 100%) !important;
+    background-size: 200% 100% !important;
+    animation: gradientShift 4s ease infinite !important;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ========================================
+   HEADER LAYOUT - PROPER ALIGNMENT
+   ======================================== */
+#header.main .hbox {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    height: 70px !important;
+    position: relative !important;
+    z-index: 1 !important;
+    gap: 0 !important;
+}
+
+/* Logo - Fixed width */
+#header .logo {
+    padding: 0 !important;
+    margin-right: 30px !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 70px !important;
+}
+
+#header .logo img {
+    max-height: 55px !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    filter: drop-shadow(0 2px 8px rgba(229, 9, 20, 0.3)) !important;
+}
+
+#header .logo:hover img {
+    filter: drop-shadow(0 4px 15px rgba(255, 215, 0, 0.4)) brightness(1.1) !important;
+    transform: scale(1.02) !important;
+}
+
+/* Navigation container */
+.head-main-nav,
+.fix-hidden {
+    flex: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 70px !important;
+}
+
+/* ========================================
+   MAIN NAVIGATION - ALIGNED
+   ======================================== */
+#header .main-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 70px !important;
+    list-style: none !important;
+}
+
+#header .main-header > li {
+    position: relative !important;
+    height: 70px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#header .main-header > li > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 0 18px !important;
+    height: 70px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+/* Bottom glow line on hover */
+#header .main-header > li > a::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 10px !important;
+    right: 10px !important;
+    height: 3px !important;
+    background: linear-gradient(90deg, #e50914, #ffd700) !important;
+    transform: scaleX(0) !important;
+    transition: transform 0.3s ease !important;
+    border-radius: 3px 3px 0 0 !important;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5) !important;
+}
+
+#header .main-header > li:hover > a::after,
+#header .main-header > li.current-menu-item > a::after {
+    transform: scaleX(1) !important;
+}
+
+#header .main-header > li > a:hover {
+    color: #ffffff !important;
+    background: rgba(229, 9, 20, 0.1) !important;
+}
+
+#header .main-header > li.current-menu-item > a {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.15), rgba(255, 215, 0, 0.1)) !important;
+}
+
+/* Hide default dropdown arrow/caret */
+#header .main-header > li.menu-item-has-children > a span.caret,
+#header .main-header > li.menu-item-has-children > a .dropdown-arrow {
+    display: none !important;
+}
+
+/* ========================================
+   SEARCH BOX - ALIGNED WITH MENU
+   ======================================== */
+#header .headitems {
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    height: 70px !important;
+    flex-shrink: 0 !important;
+}
+
+#header .search {
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#header .search form {
+    display: flex !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-radius: 25px !important;
+    padding: 0 !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: hidden !important;
+    height: 42px !important;
+}
+
+#header .search form:focus-within {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #ffd700 !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2), 0 0 40px rgba(229, 9, 20, 0.1) !important;
+}
+
+#header .search input[type="text"] {
+    background: transparent !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 10px 15px !important;
+    font-size: 14px !important;
+    width: 180px !important;
+    height: 40px !important;
+}
+
+#header .search input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+#header .search button[type="submit"],
+#header .search .search-button {
+    background: linear-gradient(135deg, #e50914, #b20710) !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 0 15px !important;
+    height: 42px !important;
+    cursor: pointer !important;
+    transition: all 0.35s ease !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+#header .search button[type="submit"]:hover,
+#header .search .search-button:hover {
+    background: linear-gradient(135deg, #ffd700, #ff8c42) !important;
+}
+
+/* ========================================
+   DROPDOWN MENU - FIXED HOVER GAP
+   ======================================== */
+#header .main-header .sub-menu {
+    position: absolute !important;
+    top: calc(100% + 10px) !important;  /* Gap for speech bubble arrow */
+    left: 0 !important;
+    min-width: 280px !important;
+    background: linear-gradient(135deg, rgba(20, 18, 15, 0.98), rgba(15, 12, 10, 0.99)) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(255, 215, 0, 0.15) !important;
+    border-top: 3px solid transparent !important;
+    border-image: linear-gradient(90deg, #e50914, #ffd700) 1 !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(229, 9, 20, 0.1),
+        inset 0 1px 0 rgba(255, 215, 0, 0.1) !important;
+    padding: 15px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 999999 !important;
+    list-style: none !important;
+    pointer-events: none !important;
+}
+
+/* Invisible bridge to prevent hover gap */
+#header .main-header > li.menu-item-has-children::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 15px !important;
+    background: transparent !important;
+}
+
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+    pointer-events: auto !important;
+}
+
+/* Remove default arrow pointer */
+#header .main-header .sub-menu::before-OLD-DISABLED {
+    display: none !important;
+}
+
+/* ========================================
+   DROPDOWN ITEMS WITH GLOWING ICONS
+   ======================================== */
+#header .main-header .sub-menu li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    padding: 14px 18px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    border-radius: 10px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+/* Glowing icon box */
+#header .main-header .sub-menu li a::before {
+    content: "???" !important;
+    width: 38px !important;
+    height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.3), rgba(255, 215, 0, 0.2)) !important;
+    border: 1px solid rgba(255, 215, 0, 0.3) !important;
+    border-radius: 10px !important;
+    font-size: 16px !important;
+    color: #ffd700 !important;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.4) !important;
+    box-shadow:
+        0 0 15px rgba(255, 215, 0, 0.3),
+        inset 0 0 10px rgba(255, 215, 0, 0.1) !important;
+    transition: all 0.3s ease !important;
+    animation: iconGlow 2s ease-in-out infinite alternate !important;
+}
+
+@keyframes iconGlow {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.3), inset 0 0 5px rgba(255, 215, 0, 0.1);
+        text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(229, 9, 20, 0.5), inset 0 0 10px rgba(229, 9, 20, 0.2);
+        text-shadow: 0 0 15px rgba(229, 9, 20, 0.8), 0 0 30px rgba(255, 215, 0, 0.4);
+    }
+}
+
+/* Different icons for different menu items */
+#header .main-header .sub-menu li:nth-child(1) a::before { content: "????" !important; }
+#header .main-header .sub-menu li:nth-child(2) a::before { content: "???" !important; }
+#header .main-header .sub-menu li:nth-child(3) a::before { content: "????" !important; }
+#header .main-header .sub-menu li:nth-child(4) a::before { content: "??????" !important; }
+#header .main-header .sub-menu li:nth-child(5) a::before { content: "????" !important; }
+#header .main-header .sub-menu li:nth-child(6) a::before { content: "????" !important; }
+
+/* URL-based icons (more specific) */
+#header .main-header .sub-menu li a[href*="latest"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="popular"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="views"]::before { content: "???????" !important; }
+#header .main-header .sub-menu li a[href*="rating"]::before,
+#header .main-header .sub-menu li a[href*="rated"]::before { content: "???" !important; }
+#header .main-header .sub-menu li a[href*="ongoing"]::before { content: "??????" !important; }
+#header .main-header .sub-menu li a[href*="korean"]::before { content: "????????" !important; }
+#header .main-header .sub-menu li a[href*="marvel"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="dc"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="action"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="comedy"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="horror"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="romance"]::before { content: "????" !important; }
+#header .main-header .sub-menu li a[href*="drama"]::before { content: "????" !important; }
+
+/* Hover effect on dropdown items */
+#header .main-header .sub-menu li a:hover {
+    color: #fff !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.2), rgba(255, 215, 0, 0.1)) !important;
+    padding-left: 22px !important;
+    transform: translateX(5px) !important;
+}
+
+#header .main-header .sub-menu li a:hover::before {
+    background: linear-gradient(135deg, #e50914, #ffd700) !important;
+    border-color: transparent !important;
+    transform: scale(1.15) rotate(10deg) !important;
+    box-shadow:
+        0 0 25px rgba(255, 215, 0, 0.6),
+        0 0 50px rgba(229, 9, 20, 0.4) !important;
+}
+
+/* ========================================
+   USER MENU (if present)
+   ======================================== */
+#header .dt_user > a,
+#header .user-avatar-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 6px 14px 6px 6px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-radius: 30px !important;
+    transition: all 0.35s ease !important;
+    color: #fff !important;
+    text-decoration: none !important;
+    height: 44px !important;
+}
+
+#header .dt_user > a:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 215, 0, 0.4) !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.15) !important;
+}
+
+#header .dt_user img {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    border: 2px solid #ffd700 !important;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1200px) {
+    #header.main .hbox {
+        padding: 0 20px !important;
+    }
+
+    #header .main-header > li > a {
+        padding: 0 14px !important;
+        font-size: 13px !important;
+    }
+
+    #header .search input[type="text"] {
+        width: 150px !important;
+    }
+}
+
+@media (max-width: 992px) {
+    #header .main-header > li > a {
+        padding: 0 10px !important;
+        font-size: 12px !important;
+    }
+
+    #header .search input[type="text"] {
+        width: 120px !important;
+    }
+
+    #header .main-header .sub-menu {
+        min-width: 240px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #header.main .hbox {
+        padding: 0 15px !important;
+    }
+
+    #header .logo {
+        margin-right: 15px !important;
+    }
+
+    #header .main-header > li > a {
+        padding: 0 8px !important;
+        font-size: 11px !important;
+    }
+
+    #header .search input[type="text"] {
+        width: 100px !important;
+    }
+}
+
+
+/* Speech Bubble Arrow for Submenu */
+#header .main-header .sub-menu::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -12px !important;
+    left: 30px !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 12px solid transparent !important;
+    border-right: 12px solid transparent !important;
+    border-bottom: 12px solid #e50914 !important;
+    filter: drop-shadow(0 -3px 3px rgba(0, 0, 0, 0.3)) !important;
+    z-index: 10 !important;
+}
+
+#header .main-header .sub-menu::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -8px !important;
+    left: 32px !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 10px solid transparent !important;
+    border-right: 10px solid transparent !important;
+    border-bottom: 10px solid rgba(20, 18, 15, 0.98) !important;
+    z-index: 11 !important;
+}
+
+/* ========================================
+   FONTAWESOME ICON FIXES - REPLACE CORRUPTED EMOJIS
+   ======================================== */
+
+/* Base icon styling */
+#header .main-header .sub-menu li a::before {
+    font-family: "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    font-size: 14px !important;
+    margin-right: 12px !important;
+    width: 22px !important;
+    height: 22px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.2), rgba(255, 215, 0, 0.2)) !important;
+    border-radius: 6px !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Default icon */
+#header .main-header .sub-menu li a::before {
+    content: "\f005" !important; /* star */
+}
+
+/* Position-based icons */
+#header .main-header .sub-menu li:nth-child(1) a::before { content: "\f005" !important; } /* star */
+#header .main-header .sub-menu li:nth-child(2) a::before { content: "\f06e" !important; } /* eye */
+#header .main-header .sub-menu li:nth-child(3) a::before { content: "\f1c8" !important; } /* file-video */
+#header .main-header .sub-menu li:nth-child(4) a::before { content: "\f04b" !important; } /* play */
+#header .main-header .sub-menu li:nth-child(5) a::before { content: "\f0e7" !important; } /* bolt */
+#header .main-header .sub-menu li:nth-child(6) a::before { content: "\f0a1" !important; } /* bullhorn */
+
+/* URL-based specific icons */
+#header .main-header .sub-menu li a[href*="latest"]::before { content: "\f017" !important; } /* clock */
+#header .main-header .sub-menu li a[href*="popular"]::before { content: "\f06d" !important; } /* fire */
+#header .main-header .sub-menu li a[href*="views"]::before { content: "\f06e" !important; } /* eye */
+#header .main-header .sub-menu li a[href*="rating"]::before,
+#header .main-header .sub-menu li a[href*="rated"]::before { content: "\f005" !important; } /* star */
+#header .main-header .sub-menu li a[href*="ongoing"]::before { content: "\f04b" !important; } /* play */
+#header .main-header .sub-menu li a[href*="korean"]::before { content: "\f024" !important; } /* flag */
+#header .main-header .sub-menu li a[href*="marvel"]::before { content: "\f0e7" !important; } /* bolt */
+#header .main-header .sub-menu li a[href*="dc"]::before { content: "\f21e" !important; } /* heartbeat */
+#header .main-header .sub-menu li a[href*="action"]::before { content: "\f06d" !important; } /* fire */
+#header .main-header .sub-menu li a[href*="comedy"]::before { content: "\f118" !important; } /* smile */
+#header .main-header .sub-menu li a[href*="horror"]::before { content: "\f6e2" !important; } /* ghost */
+#header .main-header .sub-menu li a[href*="romance"]::before { content: "\f004" !important; } /* heart */
+#header .main-header .sub-menu li a[href*="drama"]::before { content: "\f630" !important; } /* sad-tear */
+#header .main-header .sub-menu li a[href*="anime"]::before { content: "\f005" !important; } /* star */
+#header .main-header .sub-menu li a[href*="movies"]::before { content: "\f008" !important; } /* film */
+#header .main-header .sub-menu li a[href*="series"]::before { content: "\f008" !important; } /* film */
+#header .main-header .sub-menu li a[href*="tv"]::before { content: "\f26c" !important; } /* tv */
+
+/* Icon hover effect */
+#header .main-header .sub-menu li a:hover::before {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.4), rgba(229, 9, 20, 0.4)) !important;
+    transform: scale(1.1) !important;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5) !important;
+}
+
+/* ========================================
+   COMPLETE MENU FIX - Logo, Icons, Speech Bubble
+   Version: 3.0.0
+   ======================================== */
+
+/* LOGO - Much Larger */
+#header .logo img {
+    max-height: 65px !important;
+    height: 65px !important;
+    width: auto !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    filter: drop-shadow(0 2px 10px rgba(229, 9, 20, 0.4)) !important;
+}
+
+#header .logo:hover img {
+    filter: drop-shadow(0 4px 20px rgba(255, 215, 0, 0.5)) brightness(1.1) !important;
+    transform: scale(1.05) !important;
+}
+
+/* SPEECH BUBBLE - Curved Rounded Edges */
+#header .main-header .sub-menu {
+    position: absolute !important;
+    top: calc(100% + 12px) !important;
+    left: 0 !important;
+    min-width: 220px !important;
+    background: linear-gradient(145deg, rgba(25, 20, 18, 0.98), rgba(18, 15, 12, 0.99)) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-top: 3px solid #e50914 !important;
+    border-radius: 20px !important;
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(229, 9, 20, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    padding: 12px 8px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) scale(0.95) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 999999 !important;
+    list-style: none !important;
+    pointer-events: none !important;
+    overflow: visible !important;
+}
+
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+    pointer-events: auto !important;
+}
+
+/* Speech Bubble Arrow - Curved */
+#header .main-header .sub-menu::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -10px !important;
+    left: 25px !important;
+    width: 20px !important;
+    height: 20px !important;
+    background: linear-gradient(135deg, #e50914 0%, #e50914 50%, transparent 50%) !important;
+    border-radius: 4px 0 0 0 !important;
+    transform: rotate(45deg) !important;
+    box-shadow: -3px -3px 5px rgba(0, 0, 0, 0.2) !important;
+    z-index: -1 !important;
+}
+
+/* Hide the old after pseudo-element */
+#header .main-header .sub-menu::after {
+    display: none !important;
+}
+
+/* SUBMENU ITEMS - Clean Style */
+#header .main-header .sub-menu li {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px 16px !important;
+    color: #e8e8e8 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    border-radius: 12px !important;
+    margin: 4px !important;
+    transition: all 0.25s ease !important;
+    background: transparent !important;
+    position: relative !important;
+}
+
+#header .main-header .sub-menu li a:hover {
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.2), rgba(255, 215, 0, 0.15)) !important;
+    color: #ffd700 !important;
+    padding-left: 22px !important;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.2) !important;
+}
+
+/* ICONS - Using CSS Shapes Instead of FontAwesome */
+#header .main-header .sub-menu li a::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 8px !important;
+    height: 8px !important;
+    margin-right: 12px !important;
+    background: linear-gradient(135deg, #e50914, #ffd700) !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.5) !important;
+}
+
+#header .main-header .sub-menu li a:hover::before {
+    width: 10px !important;
+    height: 10px !important;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.8) !important;
+    background: linear-gradient(135deg, #ffd700, #ff6b00) !important;
+}
+
+/* Different colored dots for variety */
+#header .main-header .sub-menu li:nth-child(1) a::before {
+    background: linear-gradient(135deg, #ff4757, #ff6b81) !important;
+}
+#header .main-header .sub-menu li:nth-child(2) a::before {
+    background: linear-gradient(135deg, #ffa502, #ffce00) !important;
+}
+#header .main-header .sub-menu li:nth-child(3) a::before {
+    background: linear-gradient(135deg, #2ed573, #7bed9f) !important;
+}
+#header .main-header .sub-menu li:nth-child(4) a::before {
+    background: linear-gradient(135deg, #1e90ff, #70a1ff) !important;
+}
+#header .main-header .sub-menu li:nth-child(5) a::before {
+    background: linear-gradient(135deg, #a55eea, #d1a3ff) !important;
+}
+#header .main-header .sub-menu li:nth-child(6) a::before {
+    background: linear-gradient(135deg, #ff6348, #ff9f7f) !important;
+}
+
+
+/* ========================================
+   PROPER MENU FIX - Clean Speech Bubble & Icons
+   Version: 3.0.0
+   ======================================== */
+
+/* SPEECH BUBBLE - Proper Small Triangle Arrow */
+#header .main-header .sub-menu::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -8px !important;
+    left: 30px !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 8px solid transparent !important;
+    border-right: 8px solid transparent !important;
+    border-bottom: 8px solid rgba(25, 20, 18, 0.98) !important;
+    filter: none !important;
+    background: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    z-index: 10 !important;
+}
+
+/* Outer arrow for border effect */
+#header .main-header .sub-menu::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -12px !important;
+    left: 27px !important;
+    width: 0 !important;
+    height: 0 !important;
+    border-left: 11px solid transparent !important;
+    border-right: 11px solid transparent !important;
+    border-bottom: 11px solid #e50914 !important;
+    z-index: 5 !important;
+}
+
+/* SUBMENU ICONS - Proper FontAwesome Icons */
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 14px 18px !important;
+    color: #e8e8e8 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    border-radius: 12px !important;
+    margin: 4px 6px !important;
+    transition: all 0.25s ease !important;
+    background: transparent !important;
+}
+
+#header .main-header .sub-menu li a::before {
+    font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands", FontAwesome !important;
+    font-weight: 900 !important;
+    font-size: 18px !important;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-right: 14px !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.15), rgba(255, 215, 0, 0.1)) !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    flex-shrink: 0 !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Specific icons based on link text/URL */
+#header .main-header .sub-menu li a[href*="latest"]::before,
+#header .main-header .sub-menu li a[href*="orderby=date"]::before {
+    content: "\f017" !important; /* clock */
+    color: #3498db !important;
+}
+
+#header .main-header .sub-menu li a[href*="popular"]::before,
+#header .main-header .sub-menu li a[href*="views"]::before {
+    content: "\f06d" !important; /* fire */
+    color: #e74c3c !important;
+}
+
+#header .main-header .sub-menu li a[href*="rating"]::before,
+#header .main-header .sub-menu li a[href*="rated"]::before,
+#header .main-header .sub-menu li a[href*="imdb"]::before {
+    content: "\f005" !important; /* star */
+    color: #f1c40f !important;
+}
+
+#header .main-header .sub-menu li a[href*="trending"]::before {
+    content: "\f201" !important; /* chart-line */
+    color: #2ecc71 !important;
+}
+
+#header .main-header .sub-menu li a[href*="release"]::before,
+#header .main-header .sub-menu li a[href*="year"]::before {
+    content: "\f073" !important; /* calendar */
+    color: #9b59b6 !important;
+}
+
+#header .main-header .sub-menu li a[href*="genre"]::before {
+    content: "\f630" !important; /* theater-masks */
+    color: #e67e22 !important;
+}
+
+#header .main-header .sub-menu li a[href*="action"]::before {
+    content: "\f06d" !important; /* fire */
+    color: #e74c3c !important;
+}
+
+#header .main-header .sub-menu li a[href*="comedy"]::before {
+    content: "\f59a" !important; /* grin-squint */
+    color: #f39c12 !important;
+}
+
+#header .main-header .sub-menu li a[href*="horror"]::before {
+    content: "\f6e2" !important; /* ghost */
+    color: #8e44ad !important;
+}
+
+#header .main-header .sub-menu li a[href*="romance"]::before {
+    content: "\f004" !important; /* heart */
+    color: #e91e63 !important;
+}
+
+#header .main-header .sub-menu li a[href*="drama"]::before {
+    content: "\f5b4" !important; /* sad-tear */
+    color: #3498db !important;
+}
+
+#header .main-header .sub-menu li a[href*="anime"]::before,
+#header .main-header .sub-menu li a[href*="animation"]::before {
+    content: "\f005" !important; /* star */
+    color: #ff6b9d !important;
+}
+
+#header .main-header .sub-menu li a[href*="korean"]::before,
+#header .main-header .sub-menu li a[href*="kdrama"]::before {
+    content: "\f024" !important; /* flag */
+    color: #00d4aa !important;
+}
+
+#header .main-header .sub-menu li a[href*="series"]::before,
+#header .main-header .sub-menu li a[href*="tv"]::before {
+    content: "\f26c" !important; /* tv */
+    color: #1abc9c !important;
+}
+
+#header .main-header .sub-menu li a[href*="movie"]::before {
+    content: "\f008" !important; /* film */
+    color: #e74c3c !important;
+}
+
+/* Default icon for items without specific match */
+#header .main-header .sub-menu li:nth-child(1) a:not([href*="latest"]):not([href*="popular"]):not([href*="rating"])::before {
+    content: "\f017" !important; /* clock - for first item usually Latest */
+    color: #3498db !important;
+}
+
+#header .main-header .sub-menu li:nth-child(2) a:not([href*="latest"]):not([href*="popular"]):not([href*="rating"])::before {
+    content: "\f06d" !important; /* fire - for second item usually Popular */
+    color: #e74c3c !important;
+}
+
+#header .main-header .sub-menu li:nth-child(3) a:not([href*="latest"]):not([href*="popular"]):not([href*="rating"])::before {
+    content: "\f005" !important; /* star - for third item usually Top Rated */
+    color: #f1c40f !important;
+}
+
+/* Icon hover effect */
+#header .main-header .sub-menu li a:hover::before {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(229, 9, 20, 0.2)) !important;
+    transform: scale(1.1) !important;
+    box-shadow: 0 0 15px currentColor !important;
+}
+
+#header .main-header .sub-menu li a:hover {
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.15), rgba(255, 215, 0, 0.1)) !important;
+    color: #ffd700 !important;
+    padding-left: 22px !important;
+}
+
+
+/* ========================================
+   CURVED SPEECH BUBBLE POINTER
+   Version: 3.0.0
+   ======================================== */
+
+/* Curved bubble pointer using rotated rounded element */
+#header .main-header .sub-menu::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -10px !important;
+    left: 28px !important;
+    width: 20px !important;
+    height: 20px !important;
+    background: rgba(25, 20, 18, 0.98) !important;
+    border-left: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-top: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-radius: 5px 0 0 0 !important;
+    transform: rotate(45deg) !important;
+    box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.15) !important;
+    z-index: 10 !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    filter: none !important;
+}
+
+/* Red accent line on top of pointer */
+#header .main-header .sub-menu::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: -3px !important;
+    left: 25px !important;
+    width: 30px !important;
+    height: 3px !important;
+    background: linear-gradient(90deg, transparent, #e50914, transparent) !important;
+    border-radius: 3px !important;
+    z-index: 11 !important;
+    border: none !important;
+}
+
+
+/* ========================================
+   FINAL MENU FIX - Transparent, Curved, Glowing
+   Version: 3.0.0
+   ======================================== */
+
+/* TRANSPARENT GLASS SUBMENU */
+#header .main-header .sub-menu {
+    position: absolute !important;
+    top: calc(100% + 15px) !important;
+    left: 0 !important;
+    min-width: 240px !important;
+    background: rgba(15, 12, 10, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 215, 0, 0.15) !important;
+    border-top: 2px solid #e50914 !important;
+    border-radius: 18px !important;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(229, 9, 20, 0.1),
+        inset 0 0 30px rgba(255, 255, 255, 0.02) !important;
+    padding: 15px 10px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 999999 !important;
+    overflow: visible !important;
+}
+
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+/* CURVED SPEECH BUBBLE POINTER */
+#header .main-header .sub-menu::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -12px !important;
+    left: 32px !important;
+    width: 24px !important;
+    height: 24px !important;
+    background: inherit !important;
+    border: inherit !important;
+    border-bottom: none !important;
+    border-right: none !important;
+    border-radius: 8px 0 0 0 !important;
+    transform: rotate(45deg) !important;
+    box-shadow: -3px -3px 8px rgba(0, 0, 0, 0.2) !important;
+    z-index: -1 !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+}
+
+#header .main-header .sub-menu::after {
+    content: '' !important;
+    position: absolute !important;
+    top: -2px !important;
+    left: 30px !important;
+    width: 28px !important;
+    height: 2px !important;
+    background: #e50914 !important;
+    border-radius: 2px !important;
+    z-index: 5 !important;
+}
+
+/* SUBMENU ITEMS */
+#header .main-header .sub-menu li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 14px 16px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    border-radius: 12px !important;
+    margin: 5px !important;
+    transition: all 0.3s ease !important;
+    background: transparent !important;
+}
+
+#header .main-header .sub-menu li a:hover {
+    background: rgba(229, 9, 20, 0.15) !important;
+    color: #ffd700 !important;
+    transform: translateX(5px) !important;
+}
+
+/* BEAUTIFUL GLOWING ICONS */
+#header .main-header .sub-menu li a::before {
+    font-family: 'Font Awesome 5 Free' !important;
+    font-weight: 900 !important;
+    font-size: 16px !important;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-right: 14px !important;
+    border-radius: 12px !important;
+    flex-shrink: 0 !important;
+    transition: all 0.3s ease !important;
+    text-shadow: 0 0 10px currentColor !important;
+}
+
+/* LATEST - Clock with Blue Glow */
+#header .main-header .sub-menu li:nth-child(1) a::before {
+    content: '\f017' !important;
+    color: #00d4ff !important;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 150, 255, 0.1)) !important;
+    box-shadow: 
+        0 0 15px rgba(0, 212, 255, 0.3),
+        inset 0 0 10px rgba(0, 212, 255, 0.1) !important;
+    border: 1px solid rgba(0, 212, 255, 0.3) !important;
+}
+
+/* POPULAR - Fire with Orange Glow */
+#header .main-header .sub-menu li:nth-child(2) a::before {
+    content: '\f06d' !important;
+    color: #ff6b35 !important;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 69, 0, 0.1)) !important;
+    box-shadow: 
+        0 0 15px rgba(255, 107, 53, 0.3),
+        inset 0 0 10px rgba(255, 107, 53, 0.1) !important;
+    border: 1px solid rgba(255, 107, 53, 0.3) !important;
+}
+
+/* TOP RATED - Star with Gold Glow */
+#header .main-header .sub-menu li:nth-child(3) a::before {
+    content: '\f005' !important;
+    color: #ffd700 !important;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 180, 0, 0.1)) !important;
+    box-shadow: 
+        0 0 15px rgba(255, 215, 0, 0.4),
+        inset 0 0 10px rgba(255, 215, 0, 0.1) !important;
+    border: 1px solid rgba(255, 215, 0, 0.3) !important;
+}
+
+/* 4th item - Eye with Green Glow */
+#header .main-header .sub-menu li:nth-child(4) a::before {
+    content: '\f06e' !important;
+    color: #00ff88 !important;
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 200, 100, 0.1)) !important;
+    box-shadow: 
+        0 0 15px rgba(0, 255, 136, 0.3),
+        inset 0 0 10px rgba(0, 255, 136, 0.1) !important;
+    border: 1px solid rgba(0, 255, 136, 0.3) !important;
+}
+
+/* 5th item - Heart with Pink Glow */
+#header .main-header .sub-menu li:nth-child(5) a::before {
+    content: '\f004' !important;
+    color: #ff4d94 !important;
+    background: linear-gradient(135deg, rgba(255, 77, 148, 0.2), rgba(255, 50, 120, 0.1)) !important;
+    box-shadow: 
+        0 0 15px rgba(255, 77, 148, 0.3),
+        inset 0 0 10px rgba(255, 77, 148, 0.1) !important;
+    border: 1px solid rgba(255, 77, 148, 0.3) !important;
+}
+
+/* 6th item - Bolt with Purple Glow */
+#header .main-header .sub-menu li:nth-child(6) a::before {
+    content: '\f0e7' !important;
+    color: #a855f7 !important;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(139, 69, 219, 0.1)) !important;
+    box-shadow: 
+        0 0 15px rgba(168, 85, 247, 0.3),
+        inset 0 0 10px rgba(168, 85, 247, 0.1) !important;
+    border: 1px solid rgba(168, 85, 247, 0.3) !important;
+}
+
+/* ICON HOVER - Enhanced Glow */
+#header .main-header .sub-menu li a:hover::before {
+    transform: scale(1.15) !important;
+    box-shadow: 
+        0 0 25px currentColor,
+        0 0 40px currentColor,
+        inset 0 0 15px rgba(255, 255, 255, 0.2) !important;
+    text-shadow: 0 0 20px currentColor, 0 0 30px currentColor !important;
+}
+
+
+/* ========================================
+   NEON GLASS BUBBLE MENU - FINAL
+   Version: 3.1.0
+   ======================================== */
+
+/* NEON GLOW TRANSPARENT BUBBLE */
+#header .main-header .sub-menu {
+    position: absolute !important;
+    top: calc(100% + 18px) !important;
+    left: -10px !important;
+    min-width: 240px !important;
+    background: rgba(10, 8, 6, 0.9) !important;
+    backdrop-filter: blur(25px) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(200%) !important;
+    border: 1px solid rgba(229, 9, 20, 0.4) !important;
+    border-radius: 20px !important;
+    padding: 15px 10px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) !important;
+    transition: all 0.3s ease !important;
+    z-index: 999999 !important;
+    overflow: visible !important;
+    /* NEON GLOW EFFECT */
+    box-shadow:
+        0 0 20px rgba(229, 9, 20, 0.4),
+        0 0 40px rgba(229, 9, 20, 0.2),
+        0 0 60px rgba(255, 215, 0, 0.1),
+        inset 0 0 30px rgba(229, 9, 20, 0.05) !important;
+}
+
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+/* SMOOTH CURVED POINTER - Using SVG-like curve */
+#header .main-header .sub-menu::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -15px !important;
+    left: 35px !important;
+    width: 30px !important;
+    height: 15px !important;
+    background: rgba(10, 8, 6, 0.9) !important;
+    clip-path: ellipse(50% 100% at 50% 100%) !important;
+    border: none !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 -5px 10px rgba(229, 9, 20, 0.3)) !important;
+    z-index: 10 !important;
+    transform: none !important;
+    border-radius: 0 !important;
+}
+
+/* NO EXTRA LINE - Hide the after element */
+#header .main-header .sub-menu::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* SUBMENU ITEMS */
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px 16px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    border-radius: 12px !important;
+    margin: 4px 5px !important;
+    transition: all 0.3s ease !important;
+    background: transparent !important;
+}
+
+#header .main-header .sub-menu li a:hover {
+    background: rgba(229, 9, 20, 0.2) !important;
+    color: #ffd700 !important;
+    transform: translateX(5px) !important;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.3) !important;
+}
+
+/* GLOWING ICONS */
+#header .main-header .sub-menu li a::before {
+    font-family: 'Font Awesome 5 Free' !important;
+    font-weight: 900 !important;
+    font-size: 18px !important;
+    width: 42px !important;
+    height: 42px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-right: 14px !important;
+    border-radius: 12px !important;
+    flex-shrink: 0 !important;
+    transition: all 0.3s ease !important;
+}
+
+/* LATEST - Blue Clock */
+#header .main-header .sub-menu li:nth-child(1) a::before {
+    content: '\f017' !important;
+    color: #00d4ff !important;
+    background: rgba(0, 212, 255, 0.15) !important;
+    border: 1px solid rgba(0, 212, 255, 0.4) !important;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4), inset 0 0 10px rgba(0, 212, 255, 0.1) !important;
+    text-shadow: 0 0 15px #00d4ff !important;
+}
+
+/* POPULAR - Orange Fire */
+#header .main-header .sub-menu li:nth-child(2) a::before {
+    content: '\f06d' !important;
+    color: #ff6b35 !important;
+    background: rgba(255, 107, 53, 0.15) !important;
+    border: 1px solid rgba(255, 107, 53, 0.4) !important;
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.4), inset 0 0 10px rgba(255, 107, 53, 0.1) !important;
+    text-shadow: 0 0 15px #ff6b35 !important;
+}
+
+/* TOP RATED - Gold Star */
+#header .main-header .sub-menu li:nth-child(3) a::before {
+    content: '\f005' !important;
+    color: #ffd700 !important;
+    background: rgba(255, 215, 0, 0.15) !important;
+    border: 1px solid rgba(255, 215, 0, 0.4) !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5), inset 0 0 10px rgba(255, 215, 0, 0.1) !important;
+    text-shadow: 0 0 15px #ffd700 !important;
+}
+
+/* 4th - Green Eye */
+#header .main-header .sub-menu li:nth-child(4) a::before {
+    content: '\f06e' !important;
+    color: #00ff88 !important;
+    background: rgba(0, 255, 136, 0.15) !important;
+    border: 1px solid rgba(0, 255, 136, 0.4) !important;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4), inset 0 0 10px rgba(0, 255, 136, 0.1) !important;
+    text-shadow: 0 0 15px #00ff88 !important;
+}
+
+/* 5th - Pink Heart */
+#header .main-header .sub-menu li:nth-child(5) a::before {
+    content: '\f004' !important;
+    color: #ff4d94 !important;
+    background: rgba(255, 77, 148, 0.15) !important;
+    border: 1px solid rgba(255, 77, 148, 0.4) !important;
+    box-shadow: 0 0 20px rgba(255, 77, 148, 0.4), inset 0 0 10px rgba(255, 77, 148, 0.1) !important;
+    text-shadow: 0 0 15px #ff4d94 !important;
+}
+
+/* 6th - Purple Bolt */
+#header .main-header .sub-menu li:nth-child(6) a::before {
+    content: '\f0e7' !important;
+    color: #a855f7 !important;
+    background: rgba(168, 85, 247, 0.15) !important;
+    border: 1px solid rgba(168, 85, 247, 0.4) !important;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), inset 0 0 10px rgba(168, 85, 247, 0.1) !important;
+    text-shadow: 0 0 15px #a855f7 !important;
+}
+
+/* ICON HOVER GLOW BURST */
+#header .main-header .sub-menu li a:hover::before {
+    transform: scale(1.15) !important;
+    filter: brightness(1.3) !important;
+}
+
+
+/* ========================================
+   SPEECH BUBBLE MENU - CURVED POINTER
+   Version: 3.2.0
+   ======================================== */
+
+/* COMPACT NEON BUBBLE */
+#header .main-header .sub-menu {
+    position: absolute !important;
+    top: calc(100% + 20px) !important;
+    left: 5px !important;
+    min-width: 200px !important;
+    max-width: 220px !important;
+    background: rgba(15, 10, 8, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 2px solid #e50914 !important;
+    border-radius: 16px !important;
+    padding: 10px 8px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(8px) !important;
+    transition: all 0.25s ease !important;
+    z-index: 999999 !important;
+    overflow: visible !important;
+    box-shadow:
+        0 0 15px rgba(229, 9, 20, 0.5),
+        0 0 30px rgba(229, 9, 20, 0.3),
+        0 0 45px rgba(229, 9, 20, 0.15),
+        inset 0 0 20px rgba(229, 9, 20, 0.05) !important;
+}
+
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+/* CURVED POINTER - SVG Style using clip-path */
+#header .main-header .sub-menu::before {
+    content: '' !important;
+    position: absolute !important;
+    top: -18px !important;
+    left: 20px !important;
+    width: 35px !important;
+    height: 20px !important;
+    background: rgba(15, 10, 8, 0.95) !important;
+    clip-path: path('M0,20 Q0,5 15,2 Q25,0 35,8 L35,20 Z') !important;
+    border: none !important;
+    z-index: 1 !important;
+    filter: drop-shadow(0 -2px 4px rgba(229, 9, 20, 0.5)) !important;
+}
+
+/* Curved border for pointer */
+#header .main-header .sub-menu::after {
+    content: '' !important;
+    position: absolute !important;
+    top: -20px !important;
+    left: 18px !important;
+    width: 39px !important;
+    height: 22px !important;
+    background: transparent !important;
+    border: 2px solid #e50914 !important;
+    border-bottom: none !important;
+    border-right: none !important;
+    clip-path: path('M0,22 Q0,5 17,2 Q28,0 39,10 L39,22 Z') !important;
+    z-index: 0 !important;
+    filter: drop-shadow(0 0 8px rgba(229, 9, 20, 0.6)) !important;
+}
+
+/* COMPACT MENU ITEMS */
+#header .main-header .sub-menu li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 10px 12px !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    border-radius: 10px !important;
+    margin: 3px 4px !important;
+    transition: all 0.25s ease !important;
+    background: transparent !important;
+    text-decoration: none !important;
+}
+
+#header .main-header .sub-menu li a:hover {
+    background: rgba(229, 9, 20, 0.2) !important;
+    color: #ffd700 !important;
+    transform: translateX(3px) !important;
+}
+
+/* ICONS - ALWAYS VISIBLE */
+#header .main-header .sub-menu li a::before {
+    font-family: 'Font Awesome 5 Free' !important;
+    font-weight: 900 !important;
+    font-size: 15px !important;
+    width: 32px !important;
+    height: 32px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-right: 10px !important;
+    border-radius: 8px !important;
+    flex-shrink: 0 !important;
+    transition: all 0.25s ease !important;
+}
+
+/* LATEST - Blue Clock */
+#header .main-header .sub-menu li:nth-child(1) a::before {
+    content: '\f017' !important;
+    color: #00d4ff !important;
+    background: rgba(0, 212, 255, 0.15) !important;
+    border: 1px solid rgba(0, 212, 255, 0.3) !important;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.3) !important;
+    text-shadow: 0 0 8px #00d4ff !important;
+}
+
+/* POPULAR - Orange Fire */
+#header .main-header .sub-menu li:nth-child(2) a::before {
+    content: '\f06d' !important;
+    color: #ff6b35 !important;
+    background: rgba(255, 107, 53, 0.15) !important;
+    border: 1px solid rgba(255, 107, 53, 0.3) !important;
+    box-shadow: 0 0 10px rgba(255, 107, 53, 0.3) !important;
+    text-shadow: 0 0 8px #ff6b35 !important;
+}
+
+/* TOP RATED - Gold Star */
+#header .main-header .sub-menu li:nth-child(3) a::before {
+    content: '\f005' !important;
+    color: #ffd700 !important;
+    background: rgba(255, 215, 0, 0.15) !important;
+    border: 1px solid rgba(255, 215, 0, 0.3) !important;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4) !important;
+    text-shadow: 0 0 8px #ffd700 !important;
+}
+
+/* 4th - Green */
+#header .main-header .sub-menu li:nth-child(4) a::before {
+    content: '\f06e' !important;
+    color: #00ff88 !important;
+    background: rgba(0, 255, 136, 0.15) !important;
+    border: 1px solid rgba(0, 255, 136, 0.3) !important;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3) !important;
+    text-shadow: 0 0 8px #00ff88 !important;
+}
+
+/* 5th - Pink */
+#header .main-header .sub-menu li:nth-child(5) a::before {
+    content: '\f004' !important;
+    color: #ff4d94 !important;
+    background: rgba(255, 77, 148, 0.15) !important;
+    border: 1px solid rgba(255, 77, 148, 0.3) !important;
+    box-shadow: 0 0 10px rgba(255, 77, 148, 0.3) !important;
+    text-shadow: 0 0 8px #ff4d94 !important;
+}
+
+/* 6th - Purple */
+#header .main-header .sub-menu li:nth-child(6) a::before {
+    content: '\f0e7' !important;
+    color: #a855f7 !important;
+    background: rgba(168, 85, 247, 0.15) !important;
+    border: 1px solid rgba(168, 85, 247, 0.3) !important;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.3) !important;
+    text-shadow: 0 0 8px #a855f7 !important;
+}
+
+/* ICON HOVER - GLOW BIGGER */
+#header .main-header .sub-menu li a:hover::before {
+    transform: scale(1.2) !important;
+    box-shadow: 0 0 20px currentColor, 0 0 30px currentColor !important;
+    text-shadow: 0 0 15px currentColor, 0 0 25px currentColor !important;
+}
+

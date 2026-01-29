@@ -1,0 +1,1870 @@
+/*
+Theme Name: TrendiMovies
+Theme URI: https://trendimovies.com
+Description: Child Theme for Dooplay
+Author: TrendiMovies
+Template: dooplay
+Version: 2.3.0
+*/
+
+/* CSS VARIABLES */
+:root {
+    --tm-primary: #e50914;
+    --tm-primary-light: #ff3d47;
+    --tm-glass: rgba(255, 255, 255, 0.05);
+    --tm-glass-border: rgba(255, 255, 255, 0.1);
+    --tm-text: #ffffff;
+    --tm-text-muted: rgba(255, 255, 255, 0.7);
+    --tm-radius: 16px;
+    --tm-radius-sm: 8px;
+}
+
+/* ========================================
+   SECTION HEADERS - STRONG SELECTORS
+   ======================================== */
+.tm-section {
+    margin-bottom: 50px !important;
+    padding-bottom: 30px !important;
+    clear: both !important;
+}
+
+.tm-section-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 25px !important;
+    padding: 15px 0 !important;
+    border-bottom: 2px solid rgba(229, 9, 20, 0.5) !important;
+    background: transparent !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.tm-section-title {
+    font-size: 1.6rem !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.tm-section-title i {
+    color: var(--tm-primary) !important;
+    font-size: 1.4rem !important;
+}
+
+.tm-see-all {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: rgba(255,255,255,0.7) !important;
+    text-decoration: none !important;
+    font-size: 0.95rem !important;
+    padding: 10px 20px !important;
+    background: rgba(229, 9, 20, 0.2) !important;
+    border: 1px solid rgba(229, 9, 20, 0.4) !important;
+    border-radius: 25px !important;
+    transition: all 0.3s ease !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.tm-see-all:hover {
+    color: #fff !important;
+    background: var(--tm-primary) !important;
+    border-color: var(--tm-primary) !important;
+}
+
+/* ========================================
+   HERO SLIDER
+   ======================================== */
+.tm-hero-wrapper {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.tm-hero-slider {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    min-height: 500px;
+    max-height: 800px;
+    overflow: hidden;
+    background: #0a0a0a;
+    z-index: 1;
+}
+
+.tm-hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.05);
+    transition: opacity 1s ease, transform 6s ease;
+    z-index: 1;
+}
+
+.tm-hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+}
+
+.tm-hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.9) 100%);
+    z-index: 1;
+}
+
+.tm-hero-overlay {
+    position: absolute;
+    bottom: 15%;
+    left: 5%;
+    max-width: 550px;
+    z-index: 10;
+}
+
+.tm-hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 20px;
+    text-shadow: 2px 4px 20px rgba(0,0,0,0.8);
+}
+
+.tm-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tm-hero-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.9);
+    background: rgba(0,0,0,0.5);
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+.tm-hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.tm-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.tm-hero-btn-primary {
+    background: var(--tm-primary);
+    color: #fff;
+}
+
+.tm-hero-btn-primary:hover {
+    background: var(--tm-primary-light);
+    transform: translateY(-3px);
+    color: #fff;
+}
+
+.tm-hero-btn-secondary {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.tm-hero-btn-secondary:hover {
+    background: rgba(255,255,255,0.3);
+    color: #fff;
+}
+
+/* Hero Navigation */
+.tm-hero-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.tm-hero-dot {
+    width: 10px;
+    height: 10px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tm-hero-dot.active {
+    background: var(--tm-primary);
+    transform: scale(1.3);
+}
+
+.tm-hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(0,0,0,0.5);
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.tm-hero-arrow:hover {
+    background: var(--tm-primary);
+}
+
+.tm-hero-prev { left: 20px; }
+.tm-hero-next { right: 20px; }
+
+/* ========================================
+   TRENDING NUMBERS
+   ======================================== */
+.tm-trending-item {
+    position: relative;
+}
+
+.tm-trending-number {
+    position: absolute;
+    left: -5px;
+    bottom: 50px;
+    font-size: 4rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--tm-primary);
+    z-index: 0;
+    line-height: 1;
+}
+
+/* ========================================
+   SIDEBAR WIDGETS
+   ======================================== */
+.tm-widget {
+    background: var(--tm-glass);
+    border: 1px solid var(--tm-glass-border);
+    border-radius: var(--tm-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.tm-widget-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--tm-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tm-widget-title i {
+    color: var(--tm-primary);
+}
+
+.tm-search-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 25px;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.tm-search-input:focus {
+    outline: none;
+    border-color: var(--tm-primary);
+}
+
+/* Genre List */
+.tm-genre-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tm-genre-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    background: rgba(229,9,20,0.15);
+    border: 1px solid rgba(229,9,20,0.3);
+    border-radius: 20px;
+    color: #fff;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.tm-genre-item:hover {
+    background: var(--tm-primary);
+    color: #fff;
+}
+
+.tm-genre-count {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+/* Year Grid */
+.tm-year-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tm-year-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(33.333% - 6px);
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--tm-radius-sm);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.tm-year-item:hover {
+    background: var(--tm-primary);
+}
+
+/* Top 10 List */
+.tm-top10-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tm-top10-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.tm-top10-item:last-child {
+    border-bottom: none;
+}
+
+.tm-top10-rank {
+    min-width: 25px;
+    height: 25px;
+    background: var(--tm-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #fff;
+}
+
+.tm-top10-title {
+    flex: 1;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.tm-top10-title:hover {
+    color: var(--tm-primary);
+}
+
+.tm-top10-rating {
+    font-size: 0.85rem;
+    color: #ffd700;
+    font-weight: 600;
+}
+
+/* Community Links */
+.tm-community-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tm-community-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--tm-primary);
+    border-radius: 25px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.tm-community-btn:hover {
+    transform: translateY(-2px);
+    color: #fff;
+}
+
+.tm-community-btn.forum { background: #5865F2; }
+.tm-community-btn.discord { background: #5865F2; }
+.tm-community-btn.telegram { background: #0088cc; }
+.tm-community-btn.twitter { background: #1DA1F2; }
+
+/* Ad Placeholder */
+.tm-ad-space {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tm-ad-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 30px;
+    background: rgba(255,255,255,0.02);
+    border: 2px dashed rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: rgba(255,255,255,0.3);
+    width: 100%;
+}
+
+.tm-ad-placeholder i {
+    font-size: 2rem;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+/* ========================================
+   GLASSMORPHISM NAVIGATION MENU
+   ======================================== */
+
+/* Fix stacking context for dropdowns */
+#dt_contenedor {
+    position: relative !important;
+}
+
+#contenedor {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Main Header Bar - Glassmorphism */
+#header.main {
+    background: rgba(10, 10, 10, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 99999 !important;
+    transition: all 0.3s ease !important;
+}
+
+#header.main .hbox {
+    padding: 0 20px !important;
+}
+
+/* Logo Styling */
+#header .logo img {
+    max-height: 45px !important;
+    transition: transform 0.3s ease !important;
+}
+
+#header .logo:hover img {
+    transform: scale(1.05) !important;
+}
+
+/* Main Menu Items */
+#header .main-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+#header .main-header > li {
+    position: relative !important;
+}
+
+#header .main-header > li > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 12px 18px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+/* Hover underline animation */
+#header .main-header > li > a::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: 8px !important;
+    left: 18px !important;
+    right: 18px !important;
+    height: 2px !important;
+    background: var(--tm-primary) !important;
+    transform: scaleX(0) !important;
+    transform-origin: right !important;
+    transition: transform 0.3s ease !important;
+}
+
+#header .main-header > li > a:hover::after,
+#header .main-header > li.current-menu-item > a::after {
+    transform: scaleX(1) !important;
+    transform-origin: left !important;
+}
+
+#header .main-header > li > a:hover {
+    color: #fff !important;
+    background: rgba(229, 9, 20, 0.15) !important;
+}
+
+/* Active/Current menu item */
+#header .main-header > li.current-menu-item > a,
+#header .main-header > li.current_page_item > a {
+    color: #fff !important;
+    background: rgba(229, 9, 20, 0.2) !important;
+}
+
+/* Dropdown arrow for items with children */
+#header .main-header > li.menu-item-has-children > a::before {
+    content: "\f107" !important;
+    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    font-size: 0.75rem !important;
+    margin-left: 6px !important;
+    transition: transform 0.3s ease !important;
+    order: 2 !important;
+}
+
+#header .main-header > li.menu-item-has-children:hover > a::before {
+    transform: rotate(180deg) !important;
+}
+
+/* ========================================
+   DROPDOWN MENU - CARD STYLE
+   ======================================== */
+#header .main-header .sub-menu {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    min-width: 220px !important;
+    background: rgba(20, 20, 20, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+    padding: 12px !important;
+    margin-top: 10px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(10px) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 10000 !important;
+    list-style: none !important;
+}
+
+/* Show dropdown on hover */
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+/* Dropdown items */
+#header .main-header .sub-menu li {
+    margin: 0 !important;
+}
+
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px 16px !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.9rem !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+    border-radius: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+#header .main-header .sub-menu li a:hover {
+    color: #fff !important;
+    background: rgba(229, 9, 20, 0.3) !important;
+    padding-left: 22px !important;
+}
+
+/* Add icons to dropdown items */
+#header .main-header .sub-menu li a::before {
+    content: "\f105" !important;
+    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    font-size: 0.7rem !important;
+    color: var(--tm-primary) !important;
+    opacity: 0 !important;
+    transition: opacity 0.2s ease !important;
+}
+
+#header .main-header .sub-menu li a:hover::before {
+    opacity: 1 !important;
+}
+
+/* Dropdown pointer/arrow */
+#header .main-header .sub-menu::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -8px !important;
+    left: 30px !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: rgba(20, 20, 20, 0.95) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    transform: rotate(45deg) !important;
+}
+
+/* Search Box Styling */
+#header .search form {
+    display: flex !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 25px !important;
+    padding: 0 5px !important;
+    transition: all 0.3s ease !important;
+}
+
+#header .search form:focus-within {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: var(--tm-primary) !important;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2) !important;
+}
+
+#header .search input[type="text"] {
+    background: transparent !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 10px 15px !important;
+    font-size: 0.9rem !important;
+    width: 180px !important;
+}
+
+#header .search input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+#header .search .search-button {
+    background: transparent !important;
+    border: none !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    padding: 10px 12px !important;
+    cursor: pointer !important;
+    transition: color 0.3s ease !important;
+}
+
+#header .search .search-button:hover {
+    color: var(--tm-primary) !important;
+}
+
+/* ========================================
+   ENHANCED HERO SLIDER
+   ======================================== */
+
+/* Hero meta items with icons */
+.tm-hero-meta .tm-hero-rating {
+    background: rgba(255, 215, 0, 0.2) !important;
+    border: 1px solid rgba(255, 215, 0, 0.4) !important;
+}
+
+.tm-hero-meta .tm-hero-rating i {
+    color: #ffd700 !important;
+}
+
+.tm-hero-meta .tm-hero-year i,
+.tm-hero-meta .tm-hero-runtime i {
+    color: var(--tm-primary) !important;
+}
+
+.tm-hero-meta .tm-hero-genres {
+    background: rgba(229, 9, 20, 0.2) !important;
+    border: 1px solid rgba(229, 9, 20, 0.4) !important;
+}
+
+/* Hero description */
+.tm-hero-description {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 500px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 1px 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Enhanced buttons */
+.tm-hero-btn {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+.tm-hero-btn-primary {
+    box-shadow: 0 4px 20px rgba(229, 9, 20, 0.4) !important;
+}
+
+.tm-hero-btn-primary:hover {
+    box-shadow: 0 8px 30px rgba(229, 9, 20, 0.5) !important;
+}
+
+/* Improved navigation arrows */
+.tm-hero-arrow {
+    width: 55px !important;
+    height: 55px !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.tm-hero-arrow:hover {
+    background: var(--tm-primary) !important;
+    border-color: var(--tm-primary) !important;
+    transform: translateY(-50%) scale(1.1) !important;
+}
+
+/* Improved dots */
+.tm-hero-dot {
+    width: 12px !important;
+    height: 12px !important;
+    border: 2px solid rgba(255, 255, 255, 0.5) !important;
+    background: transparent !important;
+}
+
+.tm-hero-dot.active {
+    background: var(--tm-primary) !important;
+    border-color: var(--tm-primary) !important;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.5) !important;
+}
+
+.tm-hero-dot:hover {
+    border-color: #fff !important;
+    transform: scale(1.2) !important;
+}
+
+/* ========================================
+   RESPONSIVE STYLES
+   ======================================== */
+@media (max-width: 1200px) {
+    #header .main-header > li > a {
+        padding: 10px 12px !important;
+        font-size: 0.9rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .tm-hero-slider {
+        height: 50vh;
+        min-height: 350px;
+    }
+
+    .tm-hero-title {
+        font-size: 1.8rem;
+    }
+
+    .tm-hero-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .tm-trending-number {
+        font-size: 2.5rem;
+    }
+
+    .tm-section-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start !important;
+    }
+
+    .tm-section-title {
+        font-size: 1.3rem !important;
+    }
+
+    .tm-hero-description {
+        font-size: 0.9rem;
+        -webkit-line-clamp: 2;
+    }
+
+    .tm-hero-meta {
+        gap: 8px;
+    }
+
+    .tm-hero-meta span {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+
+    /* Mobile menu adjustments */
+    #header .search input[type="text"] {
+        width: 120px !important;
+    }
+}
+
+
+/* Force dropdown above hero slider */
+#header .main-header .sub-menu {
+    z-index: 999999 !important;
+}
+
+#header .main-header > li {
+    position: relative !important;
+    z-index: 999999 !important;
+}
+
+/* CRITICAL FIX: Override parent theme overflow:hidden that clips dropdowns */
+.fix-hidden {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 70px !important;
+}
+
+#header.main {
+    overflow: visible !important;
+}
+
+#header.main .hbox {
+    overflow: visible !important;
+}
+
+.head-main-nav {
+    overflow: visible !important;
+}
+
+.menu-trendimovies-main-menu-container {
+    overflow: visible !important;
+}
+
+/* ========================================
+   LUXURY GLASS NAVIGATION - RED TO GOLD GRADIENT
+   Version: 2.3.0
+   ======================================== */
+
+/* Fix stacking context */
+.fix-hidden {
+    overflow: visible !important;
+    height: auto !important;
+}
+
+#header.main,
+#header.main .hbox,
+.head-main-nav,
+.menu-trendimovies-main-menu-container {
+    overflow: visible !important;
+}
+
+/* ========================================
+   LUXURIOUS HEADER WITH GRADIENT BORDER
+   ======================================== */
+#header.main {
+    background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(25, 20, 15, 0.95) 100%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 99999 !important;
+    height: 75px !important;
+    border-bottom: 2px solid transparent !important;
+    background-clip: padding-box !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Gradient border effect using pseudo-element */
+#header.main::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: -2px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 2px !important;
+    background: linear-gradient(90deg,
+        #e50914 0%,
+        #ff4d4d 20%,
+        #ff8c42 40%,
+        #ffd700 60%,
+        #ff8c42 80%,
+        #e50914 100%) !important;
+    background-size: 200% 100% !important;
+    animation: gradientShift 4s ease infinite !important;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Inner glow effect */
+#header.main::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: linear-gradient(180deg,
+        rgba(255, 215, 0, 0.03) 0%,
+        transparent 50%,
+        rgba(229, 9, 20, 0.02) 100%) !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+#header.main .hbox {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 0 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 75px !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* ========================================
+   ELEGANT LOGO
+   ======================================== */
+#header .logo {
+    padding: 0 !important;
+    margin-right: 50px !important;
+    position: relative !important;
+}
+
+#header .logo img {
+    max-height: 45px !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    filter: drop-shadow(0 2px 8px rgba(229, 9, 20, 0.3)) !important;
+}
+
+#header .logo:hover img {
+    filter: drop-shadow(0 4px 15px rgba(255, 215, 0, 0.4)) brightness(1.1) !important;
+    transform: scale(1.02) !important;
+}
+
+/* ========================================
+   REFINED NAVIGATION
+   ======================================== */
+#header .main-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 75px !important;
+}
+
+#header .main-header > li {
+    position: relative !important;
+    height: 75px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#header .main-header > li > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 12px 22px !important;
+    height: auto !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+}
+
+/* Luxury hover effect with gradient border */
+#header .main-header > li > a::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 8px !important;
+    padding: 1px !important;
+    background: linear-gradient(135deg, #e50914, #ffd700) !important;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+    -webkit-mask-composite: xor !important;
+    mask-composite: exclude !important;
+    opacity: 0 !important;
+    transition: opacity 0.35s ease !important;
+}
+
+#header .main-header > li > a:hover::before,
+#header .main-header > li.current-menu-item > a::before {
+    opacity: 1 !important;
+}
+
+#header .main-header > li > a:hover {
+    color: #ffffff !important;
+    background: rgba(229, 9, 20, 0.1) !important;
+    transform: translateY(-2px) !important;
+}
+
+#header .main-header > li.current-menu-item > a {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.15), rgba(255, 215, 0, 0.1)) !important;
+}
+
+/* Icons with gold accent */
+#header .main-header > li > a .menu-icon,
+#header .main-header > li > a i:first-child {
+    font-size: 16px !important;
+    transition: all 0.35s ease !important;
+    background: linear-gradient(135deg, #e50914, #ffd700) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Font Awesome Icons for menu items */
+#header .main-header > li > a::after {
+    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    font-size: 15px !important;
+    margin-right: 8px !important;
+    order: -1 !important;
+    background: linear-gradient(135deg, #e50914, #ffd700) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    transition: all 0.35s ease !important;
+}
+
+#header .main-header > li.menu-item-home > a::after { content: "\f015" !important; }
+#header .main-header > li[id*="170522"] > a::after { content: "\f008" !important; }
+#header .main-header > li[id*="170523"] > a::after { content: "\f26c" !important; }
+#header .main-header > li[id*="170524"] > a::after { content: "\f5b7" !important; }
+#header .main-header > li[id*="170525"] > a::after { content: "\f5a0" !important; }
+#header .main-header > li[id*="170526"] > a::after { content: "\f51b" !important; }
+#header .main-header > li[id*="170527"] > a::after { content: "\f1d1" !important; }
+#header .main-header > li[id*="170528"] > a::after { content: "\f1ea" !important; }
+
+#header .main-header > li > a:hover::after {
+    transform: scale(1.15) !important;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5)) !important;
+}
+
+/* Hide default dropdown arrow */
+#header .main-header > li.menu-item-has-children > a span.caret,
+#header .main-header > li.menu-item-has-children > a .dropdown-arrow {
+    display: none !important;
+}
+
+/* ========================================
+   LUXURY DROPDOWN MENU
+   ======================================== */
+#header .main-header .sub-menu {
+    position: absolute !important;
+    top: calc(100% + 5px) !important;
+    left: 0 !important;
+    min-width: 260px !important;
+    background: linear-gradient(135deg, rgba(20, 18, 15, 0.98), rgba(15, 12, 10, 0.99)) !important;
+    backdrop-filter: blur(25px) !important;
+    -webkit-backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(255, 215, 0, 0.15) !important;
+    border-radius: 12px !important;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(229, 9, 20, 0.1),
+        inset 0 1px 0 rgba(255, 215, 0, 0.1) !important;
+    padding: 12px !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transform: translateY(15px) scale(0.95) !important;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    z-index: 999999 !important;
+    list-style: none !important;
+}
+
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scale(1) !important;
+}
+
+/* Elegant dropdown pointer with gradient */
+#header .main-header .sub-menu::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -8px !important;
+    left: 30px !important;
+    width: 16px !important;
+    height: 16px !important;
+    background: linear-gradient(135deg, rgba(20, 18, 15, 0.98), rgba(15, 12, 10, 0.99)) !important;
+    border-left: 1px solid rgba(255, 215, 0, 0.15) !important;
+    border-top: 1px solid rgba(255, 215, 0, 0.15) !important;
+    transform: rotate(45deg) !important;
+    z-index: -1 !important;
+}
+
+/* Dropdown items */
+#header .main-header .sub-menu li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#header .main-header .sub-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    padding: 14px 18px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    text-decoration: none !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Icon before dropdown items */
+#header .main-header .sub-menu li a::before {
+    content: "\f105" !important;
+    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    font-size: 12px !important;
+    width: 28px !important;
+    height: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.2), rgba(255, 215, 0, 0.1)) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-radius: 6px !important;
+    color: #ffd700 !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Hover shimmer effect */
+#header .main-header .sub-menu li a::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent) !important;
+    transition: left 0.5s ease !important;
+}
+
+#header .main-header .sub-menu li a:hover::after {
+    left: 100% !important;
+}
+
+#header .main-header .sub-menu li a:hover {
+    color: #fff !important;
+    background: linear-gradient(135deg, rgba(229, 9, 20, 0.15), rgba(255, 215, 0, 0.08)) !important;
+    padding-left: 22px !important;
+}
+
+#header .main-header .sub-menu li a:hover::before {
+    background: linear-gradient(135deg, #e50914, #ffd700) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    transform: scale(1.1) rotate(90deg) !important;
+}
+
+/* ========================================
+   PREMIUM SEARCH BOX
+   ======================================== */
+#header .headitems {
+    margin-left: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 20px !important;
+}
+
+#header .search {
+    padding: 0 !important;
+}
+
+#header .search form {
+    display: flex !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-radius: 30px !important;
+    padding: 0 !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+/* Search gradient border on focus */
+#header .search form::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 30px !important;
+    padding: 1px !important;
+    background: linear-gradient(135deg, #e50914, #ffd700) !important;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0) !important;
+    -webkit-mask-composite: xor !important;
+    mask-composite: exclude !important;
+    opacity: 0 !important;
+    transition: opacity 0.4s ease !important;
+    pointer-events: none !important;
+}
+
+#header .search form:focus-within::before {
+    opacity: 1 !important;
+}
+
+#header .search form:focus-within {
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.15), 0 0 50px rgba(255, 215, 0, 0.1) !important;
+}
+
+#header .search input[type="text"] {
+    background: transparent !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 14px 20px !important;
+    font-size: 14px !important;
+    width: 220px !important;
+}
+
+#header .search input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+}
+
+#header .search button[type="submit"],
+#header .search .search-button {
+    background: linear-gradient(135deg, #e50914, #b20710) !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 14px 18px !important;
+    cursor: pointer !important;
+    transition: all 0.35s ease !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+#header .search button[type="submit"]::before,
+#header .search .search-button::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(135deg, #ffd700, #ff8c42) !important;
+    opacity: 0 !important;
+    transition: opacity 0.35s ease !important;
+}
+
+#header .search button[type="submit"]:hover::before,
+#header .search .search-button:hover::before {
+    opacity: 1 !important;
+}
+
+#header .search button[type="submit"]:hover,
+#header .search .search-button:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3) !important;
+}
+
+#header .search button[type="submit"] i,
+#header .search .search-button i {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* ========================================
+   USER MENU
+   ======================================== */
+#header .dt_user > a,
+#header .user-avatar-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 6px 14px 6px 6px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 215, 0, 0.2) !important;
+    border-radius: 30px !important;
+    transition: all 0.35s ease !important;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+
+#header .dt_user > a:hover,
+#header .user-avatar-link:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 215, 0, 0.4) !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.15) !important;
+}
+
+#header .dt_user img,
+#header .user-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 2px solid transparent !important;
+    background: linear-gradient(135deg, #e50914, #ffd700) padding-box,
+                linear-gradient(135deg, #e50914, #ffd700) border-box !important;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 1200px) {
+    #header.main .hbox {
+        padding: 0 25px !important;
+    }
+
+    #header .main-header > li > a {
+        padding: 10px 16px !important;
+        font-size: 13px !important;
+    }
+
+    #header .search input[type="text"] {
+        width: 180px !important;
+    }
+}
+
+@media (max-width: 992px) {
+    #header .main-header > li > a {
+        padding: 8px 14px !important;
+    }
+
+    #header .main-header > li > a::after {
+        font-size: 14px !important;
+        margin-right: 6px !important;
+    }
+
+    #header .search input[type="text"] {
+        width: 150px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #header.main .hbox {
+        padding: 0 15px !important;
+    }
+
+    #header .main-header > li > a {
+        padding: 8px 10px !important;
+        font-size: 12px !important;
+    }
+
+    #header .main-header > li > a::after {
+        display: none !important;
+    }
+}
+
+
+
+/* LOGO - Big and Transparent */
+#header .logo img {
+    max-height: 70px !important;
+    height: 70px !important;
+    width: auto !important;
+    background: transparent !important;
+    filter: drop-shadow(0 2px 8px rgba(229, 9, 20, 0.3)) !important;
+    transition: all 0.3s ease !important;
+}
+
+#header .logo:hover img {
+    filter: drop-shadow(0 4px 15px rgba(255, 215, 0, 0.4)) !important;
+    transform: scale(1.03) !important;
+}
+
+#header .logo {
+    background: transparent !important;
+}
+
+/* NEW LOGO */
+#header .logo a {
+    display: block !important;
+    background: url('/wp-content/uploads/2025/12/TMLogo-new.png') no-repeat center !important;
+    background-size: contain !important;
+    width: 80px !important;
+    height: 80px !important;
+}
+
+#header .logo img {
+    opacity: 0 !important;
+    width: 80px !important;
+    height: 80px !important;
+}
+
+/* FIXED HEADER */
+#header.main {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 99999 !important;
+    background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.85) 100%) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    height: auto !important;
+    min-height: 70px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+#header.main .hbox {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+    padding: 10px 20px !important;
+}
+
+#header .logo {
+    margin-right: 30px !important;
+}
+
+#header .logo a {
+    width: 70px !important;
+    height: 70px !important;
+}
+
+#header .logo img {
+    width: 70px !important;
+    height: 70px !important;
+}
+
+.head-main-nav {
+    flex: 1 !important;
+}
+
+.head-main-nav .main-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+/* COMPACT SUBMENU */
+.head-main-nav .main-header .sub-menu,
+#header .main-header .sub-menu {
+    min-width: 150px !important;
+    max-width: 160px !important;
+    padding: 6px !important;
+    border-radius: 8px !important;
+}
+
+.head-main-nav .main-header .sub-menu li a,
+#header .main-header .sub-menu li a {
+    padding: 8px 10px !important;
+    font-size: 13px !important;
+    margin: 2px !important;
+    border-radius: 6px !important;
+}
+
+/* FIX SUBMENU HOVER GAP */
+.head-main-nav .main-header > li,
+#header .main-header > li {
+    position: relative !important;
+}
+
+/* Invisible bridge to submenu */
+.head-main-nav .main-header > li.menu-item-has-children::after,
+#header .main-header > li.menu-item-has-children::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 20px !important;
+    background: transparent !important;
+}
+
+/* Submenu position - no gap */
+.head-main-nav .main-header .sub-menu,
+#header .main-header .sub-menu {
+    top: calc(100% + 5px) !important;
+    pointer-events: auto !important;
+}
+
+/* Keep submenu visible when hovering */
+.head-main-nav .main-header > li:hover > .sub-menu,
+#header .main-header > li:hover > .sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* ===== UNIQUE SUBMENU ICONS ===== */
+/* Make icons always visible */
+#header .main-header .sub-menu li a::before {
+    opacity: 1 !important;
+    font-size: 0.85rem !important;
+    width: 18px !important;
+    text-align: center !important;
+}
+
+/* 1st item - Latest (Clock icon - Blue) */
+#header .main-header .sub-menu li:nth-child(1) a::before {
+    content: "\f017" !important;
+    color: #4fc3f7 !important;
+}
+
+/* 2nd item - Popular (Fire icon - Orange) */
+#header .main-header .sub-menu li:nth-child(2) a::before {
+    content: "\f06d" !important;
+    color: #ff9800 !important;
+}
+
+/* 3rd item - Top Rated (Star icon - Gold) */
+#header .main-header .sub-menu li:nth-child(3) a::before {
+    content: "\f005" !important;
+    color: #ffd700 !important;
+}
+
+/* 4th item - Ongoing (Play icon - Green) */
+#header .main-header .sub-menu li:nth-child(4) a::before {
+    content: "\f04b" !important;
+    color: #4caf50 !important;
+}
+
+/* 5th item (Calendar icon - Purple) */
+#header .main-header .sub-menu li:nth-child(5) a::before {
+    content: "\f073" !important;
+    color: #ab47bc !important;
+}
+
+/* 6th item (Film icon - Red) */
+#header .main-header .sub-menu li:nth-child(6) a::before {
+    content: "\f008" !important;
+    color: #e53935 !important;
+}
+
+/* 7th item (TV icon - Cyan) */
+#header .main-header .sub-menu li:nth-child(7) a::before {
+    content: "\f26c" !important;
+    color: #00bcd4 !important;
+}
+
+/* 8th item (List icon - Pink) */
+#header .main-header .sub-menu li:nth-child(8) a::before {
+    content: "\f03a" !important;
+    color: #ec407a !important;
+}
+
+/* Icon glow on hover */
+#header .main-header .sub-menu li a:hover::before {
+    filter: drop-shadow(0 0 4px currentColor) !important;
+}
+
+/* ===== SUBMENU CARD GLOW ===== */
+#header .main-header .sub-menu {
+    box-shadow: 
+        0 0 20px rgba(229, 9, 20, 0.4),
+        0 0 40px rgba(229, 9, 20, 0.2),
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(229, 9, 20, 0.3) !important;
+}
+
+/* Enhanced glow on hover */
+#header .main-header > li:hover > .sub-menu {
+    box-shadow: 
+        0 0 25px rgba(229, 9, 20, 0.5),
+        0 0 50px rgba(229, 9, 20, 0.3),
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Always show IMDB ratings on Top IMDB sections */
+.tm-top-imdb-movies .items .item .poster .rating,
+.tm-top-imdb-series .items .item .poster .rating {
+    margin-bottom: 0 !important;
+    background: linear-gradient(135deg, #f5c518, #e6b800) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    border-radius: 4px 0 0 0 !important;
+    padding: 5px 10px !important;
+    font-size: 14px !important;
+}
+
+/* Always show IMDB ratings on ALL movie/series items site-wide */
+.module .content .items .item .poster .rating {
+    margin-bottom: 0 !important;
+    background: linear-gradient(135deg, #f5c518, #e6b800) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    border-radius: 4px 0 0 0 !important;
+    padding: 5px 10px !important;
+    font-size: 13px !important;
+}
+
+/* Star icon before rating */
+.module .content .items .item .poster .rating:before {
+    color: #000 !important;
+}
+
+/* =====================================================
+   FIX: Trending Numbers - More Specific Selectors
+   ===================================================== */
+
+/* Main content trending numbers - small gold badges */
+.module .content .tm-section.tm-trending .items .item.tm-trending-item > .tm-trending-number {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    bottom: auto !important;
+    width: 28px !important;
+    height: 28px !important;
+    background: linear-gradient(135deg, #f5c518, #d4a800) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #000 !important;
+    -webkit-text-stroke: 0 !important;
+    z-index: 10 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Make sure item has position relative */
+.module .content .tm-section.tm-trending .items .item.tm-trending-item {
+    position: relative !important;
+}
+
+/* ========================================
+   Trending Toggle Buttons (Today/Week)
+   ======================================== */
+.tm-trending-toggle {
+    display: flex;
+    gap: 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 25px;
+    padding: 4px;
+    margin-left: 15px;
+}
+.tm-toggle-btn {
+    padding: 8px 20px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+.tm-toggle-btn:hover {
+    color: #fff;
+}
+.tm-toggle-btn.active {
+    background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+}
+.tm-section-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.tm-trending-container {
+    transition: opacity 0.3s ease;
+}
+@media (max-width: 768px) {
+    .tm-trending-toggle {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    .tm-toggle-btn {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   Disable poster rolling animation on lazy load
+   ======================================== */
+.module .content .items .item .poster img.lazy,
+.module .content .items .item .poster img.lazyload,
+.module .content .items .item .poster img.lazyloading,
+.tm-trending-item .poster img.lazy,
+.tm-trending-item .poster img.lazyload,
+.tm-trending-item .poster img.lazyloading {
+    transition: none !important;
+    -webkit-transition: none !important;
+}
+
+/* Only enable transition on hover after image is loaded */
+.module .content .items .item .poster img.lazyloaded,
+.module .content .items .item .poster:hover > img,
+.tm-trending-item .poster:hover > img {
+    transition: transform .2s ease-in-out, filter .2s ease-in-out !important;
+    -webkit-transition: transform .2s ease-in-out, filter .2s ease-in-out !important;
+}
+
+/* ========================================
+   SIDEBAR FIX - Proper Layout
+   ======================================== */
+
+/* Full-width homepage layout (no sidebar) */
+.module {
+    position: relative;
+    width: 100%;
+}
+
+.module .content.full_width_layout {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+/* Hide any lingering sidebar elements */
+.module .sidebar.right,
+.module .sidebar {
+    display: none !important;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+   ======================================== */
+
+@media screen and (max-width: 991px) {
+    .module .sidebar.right,
+    .module .sidebar {
+        display: none !important;
+    }
+    
+    .module .content.right,
+    .module .content {
+        width: 100% !important;
+        margin-right: 0 !important;
+        float: none !important;
+    }
+    
+    .module .content .items .item {
+        width: calc(100% / 4) !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .module .content .items .item {
+        width: calc(100% / 3) !important;
+        padding: 5px !important;
+    }
+    
+    .tm-section-header {
+        flex-wrap: wrap !important;
+    }
+    
+    .tm-trending-tabs {
+        margin-left: 0 !important;
+        margin-top: 10px !important;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .module .content .items .item {
+        width: calc(100% / 2) !important;
+        padding: 4px !important;
+    }
+    
+    .module .content .items .item .data h3 {
+        font-size: 12px !important;
+    }
+    
+    .tm-section-title {
+        font-size: 14px !important;
+    }
+    
+    .tm-trending-number {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* Disable poster roll animation on lazy load */
+.module .content .items .item .poster img.lazy {
+    transition: none !important;
+}
+
+
+
+
+/* ========================================
+   MINIMAL MOBILE FIX - Only prevent horizontal scroll
+   ======================================== */
+html, body {
+    overflow-x: hidden;
+}
+
+@media screen and (max-width: 768px) {
+    .wrap {
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+}
